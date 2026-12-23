@@ -1,0 +1,18 @@
+name: jlab2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.14
+  - jupyterlab
+  - matplotlib
+  - seaborn
+  - pandas
+  - numpy
+  - scikit-learn
+  - jupyterlab_execute_time
+  - imbalanced-learn
+  - scipy
+  - pathlib
+  - streamlit
+  - cuml
+prefix: /home/ilham/.local/opt/miniforge3/envs/jlab2
