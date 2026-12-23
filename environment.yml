@@ -1,5 +1,6 @@
 name: jlab2
 channels:
+  - rapidsai
   - conda-forge
 dependencies:
   - python=3.14
