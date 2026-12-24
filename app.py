@@ -211,16 +211,6 @@ with st.form("prediction_form"):
             placeholder="Pilih jeda pindah kerja",
         )
 
-        resignation_status = st.selectbox(
-            "Sudah Mengajukan Resign *",
-            options=get_categorical_options(
-                input_schema,
-                "sudah_ajukan_resign",
-            ),
-            index=None,
-            placeholder="Pilih status resign",
-        )
-
     with work_right_column:
         training_hours = st.number_input(
             "Jam Pelatihan *",
@@ -379,7 +369,6 @@ if submitted:
                 "sumber_info": information_source,
                 "skor_tes_awal": initial_test_score,
                 "jumlah_modul_selesai": completed_modules,
-                "sudah_ajukan_resign": resignation_status,
                 "skor_kepuasan_kerja": satisfaction_score,
                 "persentase_kenaikan_gaji": salary_increase_percentage,
                 "jarak_rumah_ke_kantor_km": home_office_distance,
