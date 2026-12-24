@@ -331,7 +331,6 @@ if submitted:
         "Wilayah Departemen": department_region,
         "Jeda Pindah Kerja": job_change_gap,
         "Sumber Informasi": information_source,
-        "Status Resign": resignation_status,
         "Kegiatan Ekstrakurikuler": extracurricular_activity,
         "Akses Lamaran LinkedIn": linkedin_application_access,
         "Sertifikasi IT": it_certification,
