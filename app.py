@@ -20,7 +20,40 @@ st.set_page_config(
 # Hugging Face configuration
 
 HF_REPO_ID = "fajarilham/job_change_model"
-HF_REVISION = "b8e8a41b38fed895086e0d8a15af1320e970f59f"
+HF_REVISION = "4293c75f7720eee008e3284f58c1fe0cf8af9e80"
+
+@st.cache_data
+def load_model_manifest():
+    manifest_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="models.json",
+        revision=HF_REVISION,
+    )
+
+    with open(manifest_path, "r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+manifest = load_model_manifest()
+available_models = manifest["models"]
+
+if not available_models:
+    st.error("Tidak ada model yang tersedia.")
+    st.stop()
+
+model_names = [
+    item["name"]
+    for item in available_models
+]
+
+default_model_name = next(
+    (
+        item["name"]
+        for item in available_models
+        if item["id"] == manifest["default_model"]
+    ),
+    model_names[0],
+)
 
 
 @st.cache_resource
@@ -61,7 +94,22 @@ def get_numeric_range(schema, column):
     )
 
 
-artifact = load_artifact()
+with st.sidebar:
+    st.header("Pengaturan Prediksi")
+
+    selected_model_name = st.selectbox(
+        "Pilih Model",
+        options=model_names,
+        index=model_names.index(default_model_name),
+    )
+
+selected_model = next(
+    item
+    for item in available_models
+    if item["name"] == selected_model_name
+)
+
+artifact = load_artifact(selected_model["artifact"])
 model = artifact["model"]
 
 try:
