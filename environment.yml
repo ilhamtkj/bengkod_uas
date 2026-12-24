@@ -16,4 +16,5 @@ dependencies:
   - pathlib
   - streamlit
   - cuml
+  - huggingface_hub
 prefix: /home/ilham/.local/opt/miniforge3/envs/jlab2
