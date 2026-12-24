@@ -20,7 +20,7 @@ st.set_page_config(
 # Hugging Face configuration
 
 HF_REPO_ID = "fajarilham/job_change_model"
-HF_REVISION = "4293c75f7720eee008e3284f58c1fe0cf8af9e80"
+HF_REVISION = "823bb87f037ad4d9b56ccc9f1f392fe23cc90d1e"
 
 @st.cache_data
 def load_model_manifest():
