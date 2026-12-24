@@ -1,4 +1,5 @@
-# ignoring dataset
-
+# ignore dataset
 dataset/
 
+# ignore artifact
+artifact/

@@ -6,6 +6,8 @@ import joblib
 import pandas as pd
 import streamlit as st
 
+from huggingface_hub import hf_hub_download
+
 from model_utils import IQRCapper, prepare_input
 
 
@@ -15,26 +17,32 @@ st.set_page_config(
     layout="centered",
 )
 
-PROJECT_DIRECTORY = Path(__file__).resolve().parent
-ARTIFACT_DIRECTORY = PROJECT_DIRECTORY / "artifacts"
+# Hugging Face configuration
+
+HF_REPO_ID = "fajarilham/job_change_model"
+HF_REVISION = "b8e8a41b38fed895086e0d8a15af1320e970f59f"
 
 
 @st.cache_resource
 def load_artifact():
-    return joblib.load(ARTIFACT_DIRECTORY / "job_change_model.joblib")
+    artifact_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="job_change_model.joblib",
+        revision=HF_REVISION,
+    )
+
+    return joblib.load(artifact_path)
 
 
 @st.cache_data
 def load_input_schema():
-    schema_path = ARTIFACT_DIRECTORY / "input_schema.json"
+    schema_path = hf_hub_download(
+        repo_id=HF_REPO_ID,
+        filename="input_schema.json",
+        revision=HF_REVISION,
+    )
 
-    if not schema_path.exists():
-        raise FileNotFoundError(
-            "input_schema.json belum tersedia. Jalankan cell ekspor "
-            "deployment di notebook dengan SAVE_DEPLOYMENT_FILES = True."
-        )
-
-    with schema_path.open("r", encoding="utf-8") as file:
+    with open(schema_path, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
