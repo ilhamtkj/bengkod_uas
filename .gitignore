@@ -1,5 +1,46 @@
-# ignore dataset
+# ==========================================
+# Data & Hasil Ekspor Model
+# ==========================================
 dataset/
-
-# ignore artifact
 artifacts/
+*.joblib
+*.pkl
+*.tmp
+
+# ==========================================
+# Cache Python & Kompilasi
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+
+# ==========================================
+# Virtual Environment
+# ==========================================
+.venv/
+venv/
+env/
+conda-env/
+
+# ==========================================
+# Konfigurasi Lokal & Kredensial / Secrets
+# ==========================================
+.env
+.env.*
+.streamlit/secrets.toml
+
+# ==========================================
+# File Sistem Operasi & Editor / IDE
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
