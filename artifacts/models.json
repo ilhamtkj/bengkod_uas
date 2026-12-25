@@ -1,0 +1,31 @@
+{
+    "schema_version": 1,
+    "default_model": "random_forest",
+    "selection_metric": "f1",
+    "models": [
+        {
+            "id": "random_forest",
+            "name": "Random Forest",
+            "artifact": "random_forest.joblib",
+            "scenario": "Hyperparameter Tuning",
+            "cv_metric": "f1",
+            "best_cv_score": 0.7049577047351716
+        },
+        {
+            "id": "logistic_regression",
+            "name": "Logistic Regression",
+            "artifact": "logistic_regression.joblib",
+            "scenario": "Hyperparameter Tuning",
+            "cv_metric": "f1",
+            "best_cv_score": 0.6799501561821285
+        },
+        {
+            "id": "soft_voting",
+            "name": "Soft Voting Classifier",
+            "artifact": "soft_voting.joblib",
+            "scenario": "Hyperparameter Tuning",
+            "cv_metric": "f1",
+            "best_cv_score": 0.6558157369730125
+        }
+    ]
+}

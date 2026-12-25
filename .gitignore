@@ -2,7 +2,7 @@
 # Data & Hasil Ekspor Model
 # ==========================================
 dataset/
-artifacts/
+artifacts/*.joblib
 *.joblib
 *.pkl
 *.tmp
