@@ -128,8 +128,7 @@
         "jenis_kelamin": [
             "lainnya",
             "laki-laki",
-            "perempuan",
-            "tidak diisi"
+            "perempuan"
         ],
         "pengalaman_relevan": [
             "ada",
@@ -146,8 +145,7 @@
             "lainnya",
             "seni",
             "stem",
-            "tanpa jurusan",
-            "tidak diisi"
+            "tanpa jurusan"
         ],
         "tipe_perusahaan": [
             "lainnya",
@@ -155,15 +153,13 @@
             "sektor publik",
             "startup berpendanaan",
             "startup tahap awal",
-            "swasta (pt)",
-            "tidak diisi"
+            "swasta (pt)"
         ],
         "sumber_info": [
             "iklan",
             "instagram",
             "linkedin",
             "teman",
-            "tidak diisi",
             "website kampus"
         ],
         "kegiatan_ekstrakurikuler": [

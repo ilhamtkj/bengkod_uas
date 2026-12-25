@@ -37,7 +37,7 @@ st.set_page_config(
 # Lokasi repositori dan commit spesifik (revision) tempat artifact model disimpan.
 # Perbarui HF_REVISION setelah mengunggah artifact terbaru hasil training ulang.
 HF_REPO_ID = "fajarilham/job_change_model"
-HF_REVISION = "823bb87f037ad4d9b56ccc9f1f392fe23cc90d1e"
+HF_REVISION = "126bf6767cd7f23a14500f4c97d9684198e9477e"
 
 
 # =====================================================================
