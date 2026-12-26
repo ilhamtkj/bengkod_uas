@@ -37,7 +37,7 @@ st.set_page_config(
 # Lokasi repositori dan commit spesifik (revision) tempat artifact model disimpan.
 # Perbarui HF_REVISION setelah mengunggah artifact terbaru hasil training ulang.
 HF_REPO_ID = "fajarilham/job_change_model"
-HF_REVISION = "126bf6767cd7f23a14500f4c97d9684198e9477e"
+HF_REVISION = "8596e64ba0ad1b1247cb389a6d50942481a1675f"
 
 
 # =====================================================================
@@ -525,8 +525,7 @@ if submitted:
     # Ringkasan cara kerja model dan metrik uji yang disimpan di artifact
     with st.expander("Informasi model"):
         st.write(
-            "Model memproses missing value (termasuk indikator `education_missing` "
-            "dari kolom pendidikan), outlier, scaling, dan encoding secara otomatis "
+            "Model memproses missing value, outlier, scaling, dan encoding secara otomatis"
             "melalui pipeline."
         )
         test_metrics = artifact.get("test_metrics", {})
