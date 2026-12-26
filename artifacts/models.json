@@ -9,7 +9,7 @@
             "artifact": "random_forest.joblib",
             "scenario": "Hyperparameter Tuning",
             "cv_metric": "f1",
-            "best_cv_score": 0.7049577047351716
+            "best_cv_score": 0.7000570063299073
         },
         {
             "id": "logistic_regression",
@@ -17,7 +17,7 @@
             "artifact": "logistic_regression.joblib",
             "scenario": "Hyperparameter Tuning",
             "cv_metric": "f1",
-            "best_cv_score": 0.6799501561821285
+            "best_cv_score": 0.6849576561786875
         },
         {
             "id": "soft_voting",
@@ -25,7 +25,7 @@
             "artifact": "soft_voting.joblib",
             "scenario": "Hyperparameter Tuning",
             "cv_metric": "f1",
-            "best_cv_score": 0.6558157369730125
+            "best_cv_score": 0.6609975309807876
         }
     ]
 }

@@ -23,9 +23,12 @@ class IQRCapper(BaseEstimator, TransformerMixin):
     dari data uji.
     """
 
-    def __init__(self, multiplier=1.5):
+    def __init__(self, multiplier=1.5, round_bounds=False):
         # Pengali IQR standar (1.5 = batas outlier Tukey)
+        # `round_bounds=True` membulatkan batas ke dalam (ceil/floor) agar fitur integer
+        # tidak berubah menjadi pecahan (mis. 190.5 -> 190) saat clipping.
         self.multiplier = multiplier
+        self.round_bounds = round_bounds
 
     def fit(self, X, y=None):
         """Menghitung kuartil (Q1, Q3) dan batas bawah/atas dari data latih."""
@@ -37,8 +40,16 @@ class IQRCapper(BaseEstimator, TransformerMixin):
         interquartile_range = third_quartile - first_quartile
 
         # Simpan batas bawah dan atas dengan akhiran `_` sesuai konvensi scikit-learn
-        self.lower_bounds_ = first_quartile - self.multiplier * interquartile_range
-        self.upper_bounds_ = third_quartile + self.multiplier * interquartile_range
+        lower_bounds = first_quartile - self.multiplier * interquartile_range
+        upper_bounds = third_quartile + self.multiplier * interquartile_range
+
+        if self.round_bounds:
+            # Pembulatan ke dalam agar tetap dalam pagar IQR sekaligus bernilai bulat
+            lower_bounds = np.ceil(lower_bounds)
+            upper_bounds = np.floor(upper_bounds)
+
+        self.lower_bounds_ = lower_bounds
+        self.upper_bounds_ = upper_bounds
 
         return self
 
